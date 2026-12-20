@@ -1,0 +1,23 @@
+{
+  "index.html": "321da101e80795ea7f2ebdf66a3e504bc23b13351742c89ae55beae756afb65e",
+  "style.css": "b51b27b8f0f160cd96e7c79eb44fa5bdace32ad2badb18773fed31aee1fb4253",
+  "src/renderer.js": "a2aba205236b050b36329bfd278448b402915893e4fd85cba2256ebf507d9fa2",
+  "assets/city.webp": "95171ca92da963748c21fd463695f3629bc3e33246b81f28fdfb2678e6f08372",
+  "assets/news.webp": "79b1c9882f579770fe9f70b5729549b7e8e3c95bb71ea847c3c085b06e07bd83",
+  "assets/icon.ico": "bbe81827fe250594a7cc038b6ebf8d6c0c35ca06dcd1bc2056e473817d254373",
+  "src/core-install.cjs": "fc6cac75915651e6479a57b5ed66a990ad431b1067cd87d1368394d2da2437af",
+  "src/core-policy.json": "f33416afb4b377123e2bc0a740e214ccf4609475ef1cf184cafeebe65e72a6b8",
+  "src/main.cjs": "b37051a8c4535647634099e1f0f223e3d67dc329502528ddcbfd0f9c31378e4b",
+  "src/preload.cjs": "e0f6777cb4ec9d6c9ee0d9cb3312d41740c4f4197cc369d622cfe8977168f9de",
+  "src/player-files.cjs": "cd491d5666c7d19cecccbecb17e03828b16ab07e97e97253d49217395423ab2d",
+  "src/integrity.cjs": "1c9cde3d1a758d9a9791188377395cc27595cbe964775f91dfe927d5ad785543",
+  "src/settings.cjs": "58cad476e9bc23d33d20f0309051a8e10998cfa1495e4f0b58cdc2ed9841073a",
+  "src/launcher-update.cjs": "02a34d7135aa72486cc6ad6190f9f77256fed5daa97af944a6bd13588302bfb9",
+  "src/runtime-config.cjs": "c386ce244110107eccccc78f6c91672d535d9fe23ab99689ef86e34cba81e547",
+  "src/gta-settings.cjs": "b3435d88838304f7976b03fcc35c67c6615db0e4685e47e45b402192c3f93a8b",
+  "src/news-data.js": "9183c1ac13c566ca84eda2221b34219b57db1e57e76f6907442cebf25630f64e",
+  "src/connection.cjs": "bca5b63a46a546cece79b965d76a10ae95968c723b7e10496f16ada86c8d39b7",
+  "src/client-files.cjs": "c7acb77b0a946f2b4c30c09577465fbdef9839e2c05332271a9df9c916fe75a2",
+  "src/core.cjs": "ced005dabf5be8a075764d49608ef85e8b75e2c8bbb9af4452d9ce7a00ca0f5f",
+  "server-config.json": "c3d31ff9828b7b46e5b1628a4b0163bca223cdf5168185f65b39f0a235fb8eb8"
+}

@@ -1,0 +1,100 @@
+{
+  "name": "buldej-launcher-player-preview",
+  "version": "1.6.13-preview.1",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test src/*.test.cjs",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.1",
+    "resedit": "1.7.2"
+  },
+  "build": {
+    "appId": "com.buldej.launcher.deploy001.preview",
+    "productName": "BULDEJ ROLE PLAY DEPLOY Preview",
+    "artifactName": "BULDEJ_Setup.exe",
+    "files": [
+      "src/main.cjs",
+      "src/preload.cjs",
+      "src/renderer.js",
+      "src/settings.cjs",
+      "src/player-files.cjs",
+      "index.html",
+      "style.css",
+      "assets/**/*",
+      "package.json",
+      "src/integrity.cjs",
+      "src/ui-hashes.json",
+      "src/core-install.cjs",
+      "src/core-policy.json",
+      "src/launcher-update.cjs",
+      "src/runtime-config.cjs",
+      "src/gta-settings.cjs",
+      "src/news-data.js",
+      "src/connection.cjs",
+      "src/client-files.cjs",
+      "src/core.cjs",
+      "server-config.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "ArkashaProstatit",
+        "repo": "BULDEJ-RP---launcher",
+        "vPrefixedTagName": false
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerSidebar": "installer/install.bmp",
+      "uninstallerSidebar": "installer/uninstall.bmp",
+      "installerHeader": "installer/header.bmp",
+      "include": "installer/brand.nsh",
+      "language": "1049",
+      "installerLanguages": [
+        "ru_RU"
+      ],
+      "multiLanguageInstaller": false,
+      "displayLanguageSelector": false
+    },
+    "afterPack": "./installer/brand-executable.cjs",
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
+  },
+  "dependencies": {
+    "electron-updater": "6.8.12"
+  },
+  "description": "BULDEJ ROLE PLAY launcher integration preview",
+  "author": "BULDEJ ROLE PLAY",
+  "overrides": {
+    "semver@^7": "7.8.6",
+    "tar": "8.1.9"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
