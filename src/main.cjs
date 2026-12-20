@@ -17,7 +17,7 @@ const single=app.requestSingleInstanceLock();
 if(!single)app.quit();else{
  app.on('second-instance',()=>{if(w&&!w.isDestroyed()){if(w.isMinimized())w.restore();w.focus();}});
  app.whenReady().then(async()=>{
-  store=settingsStore(userData,{legacyRoot:path.join(appData,'BULDEJ ROLE PLAY')});
+  store=settingsStore(userData,{legacyRoot:path.join(appData,'buldej-launcher')});
   w=new BrowserWindow({...fitWindow(screen.getPrimaryDisplay().workAreaSize),frame:false,autoHideMenuBar:false,backgroundColor:'#171121',webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,sandbox:true,nodeIntegration:false,webviewTag:false,devTools:false}});
   w.removeMenu();
   w.webContents.setWindowOpenHandler(()=>({action:'deny'}));
@@ -60,6 +60,7 @@ handle('player-update',async()=>{
   const {autoUpdater}=require('electron-updater');autoUpdater.on('error',()=>{});
   updateFlow=require('./launcher-update.cjs').createUpdateFlow({
    updater:autoUpdater,packaged:app.isPackaged,platform:process.platform,
+   onProgress:p=>{if(w&&!w.isDestroyed()&&!w.webContents.isDestroyed())w.webContents.send('player-update-progress',p);},
    ask:async(kind,version)=>{
     const r=await dialog.showMessageBox(w,{type:'question',title:'BULDEJ ROLE PLAY',
      message:kind==='download'?'Доступна версия '+version+'. Скачать обновление?':'Установить обновление и перезапустить лаунчер?',
@@ -72,7 +73,7 @@ handle('player-update',async()=>{
 });
 
 const connection=require('./connection.cjs');
-const connectionStore=connection.store(userData);
+const connectionStore=connection.store(userData,{legacyRoot:path.join(appData,'buldej-launcher')});
 handle('connection-load',()=>connectionStore.load());
 handle('connection-save',p=>connectionStore.save(p));
 handle('connection-folder',async()=>{const r=await dialog.showOpenDialog(w,{properties:['openDirectory'],title:'Выберите папку GTA San Andreas'});return r.canceled?'':r.filePaths[0];});

@@ -10,6 +10,7 @@ function parseSettings(raw){
  if(s.schema!==2||!validFpsMode(s.fpsMode))throw Error('Неверные настройки');
  return {schema:2,profile:s.profile,fpsMode:s.fpsMode};
 }
+function parseLegacySettings(raw){const s=JSON.parse(raw);if(s&&s.schema===undefined&&validProfile(s.preset))return {...defaults(),profile:s.preset};return parseSettings(raw);}
 function suggestProfile(ramGiB,threads){if(!Number.isFinite(ramGiB)||!Number.isSafeInteger(threads)||ramGiB<=0||threads<=0)return 'medium';if(ramGiB<8||threads<4)return 'low';if(ramGiB>=16&&threads>=8)return 'high';return 'medium';}
 function settingsStore(root,{legacyRoot}={}){
  let tail=Promise.resolve();const file=path.join(root,'settings.json');
@@ -26,7 +27,7 @@ function settingsStore(root,{legacyRoot}={}){
    if(e.code!=='ENOENT')return {...defaults(),warning:'Настройки не читаются. Выбран стандартный профиль.'};
   }
   if(legacyRoot){
-   try{const s=parseSettings(await readBounded(path.join(legacyRoot,'settings.json'),4096));await write(s);return {...s,warning:null};}
+   try{const s=parseLegacySettings(await readBounded(path.join(legacyRoot,'settings.json'),4096));await write(s);return {...s,warning:null};}
    catch(e){if(e.code!=='ENOENT')return {...defaults(),warning:'Не удалось перенести прежние настройки.'};}
   }
   return {...defaults(),warning:null};

@@ -1,0 +1,22 @@
+# Integrity hashes require identical bytes in Git checkouts.
+/index.html -text
+/style.css -text
+/src/renderer.js -text
+/assets/city.webp -text
+/assets/news.webp -text
+/assets/icon.ico -text
+/src/core-install.cjs -text
+/src/core-policy.json -text
+/src/main.cjs -text
+/src/preload.cjs -text
+/src/player-files.cjs -text
+/src/integrity.cjs -text
+/src/settings.cjs -text
+/src/launcher-update.cjs -text
+/src/runtime-config.cjs -text
+/src/gta-settings.cjs -text
+/src/news-data.js -text
+/src/connection.cjs -text
+/src/client-files.cjs -text
+/src/core.cjs -text
+/server-config.json -text

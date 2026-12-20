@@ -10,6 +10,8 @@ class Element{
  append(...items){this.children.push(...items);}
  replaceChildren(...items){this.children=items;}
  showModal(){this.open=true;}
+ close(){this.open=false;}
+ removeAttribute(k){delete this.attrs[k];}
 }
 function mount(saved){
  const ids=new Map(),groups={'[data-profile]':[],'[data-back]':[],'[data-news-filter]':[]};
@@ -25,11 +27,11 @@ function mount(saved){
  }
  const document={getElementById(id){assert(ids.has(id),'missing id '+id);return ids.get(id);},
   querySelectorAll(selector){assert(selector in groups);return groups[selector];},createElement(){return new Element();}};
- const api={loadSettings:async()=>({...saved}),saveSettings:async patch=>Object.assign(saved,patch),
+ let progress;const api={onUpdateProgress:fn=>{progress=fn;},loadSettings:async()=>({...saved}),saveSettings:async patch=>Object.assign(saved,patch),
   recommended:async()=>'low',applyFps:async()=>({status:'applied'})};
  const context={document,buldejPlayer:api};context.window=context;
  vm.createContext(context);vm.runInContext(read('news-data.js'),context);vm.runInContext(read('renderer.js'),context);
- return {get:id=>document.getElementById(id),groups};
+ return {get:id=>document.getElementById(id),groups,progress:p=>progress(p)};
 }
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 test('renderer restores saved preferences on reopening',async()=>{
@@ -53,3 +55,5 @@ test('news carousel, filters and article navigation',async()=>{
  assert.equal(ui.get('news-detail').hidden,false);ui.get('detail-back').onclick();
  assert.equal(ui.get('news-page').hidden,false);
 });
+
+test('download dialog shows real progress and may be hidden without stopping',async()=>{const ui=mount({profile:'medium',fpsMode:'default'});await settle();ui.progress({phase:'start',version:'1.6.13'});assert.equal(ui.get('update-download').open,true);ui.progress({phase:'progress',percent:25,speedText:'1,25 МБ/с',sizeText:'2,5 / 10 МБ'});assert.equal(ui.get('download-progress').value,25);assert.equal(ui.get('download-speed').textContent,'1,25 МБ/с');ui.get('download-hide').onclick();assert.equal(ui.get('update-download').open,false);ui.progress({phase:'complete'});assert.equal(ui.get('update-download').open,false);});

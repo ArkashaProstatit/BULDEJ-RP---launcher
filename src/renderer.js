@@ -20,6 +20,19 @@ $('verify').onclick=async()=>{
  try{const result=await api.verify();const messages={unconfigured:'Файлы интерфейса проверены. Игровой пакет ещё не подключён.',missing:'Файлы интерфейса проверены. Игровой пакет недоступен.',installed:'Подписанный тестовый пакет сохранён. Запуск игры пока недоступен.',verified:'Подписанный тестовый пакет проверен. Запуск игры пока недоступен.',invalid:'Не удалось подтвердить целостность файлов.',busy:'Проверка уже выполняется.'};message('Проверить файлы',messages[result]||messages.invalid);}
  catch{message('Проверить файлы','Не удалось проверить файлы лаунчера.');}finally{b.disabled=false;}
 };
+if(api&&api.onUpdateProgress)api.onUpdateProgress(p=>{
+ const box=$('update-download');
+ if(p.phase==='start'){
+  $('download-progress').value=0;$('download-size').textContent='— / — МБ';$('download-speed').textContent='— МБ/с';
+  $('download-version').textContent='Версия '+p.version;$('update-status').textContent='Загрузка…';
+  if(!box.open)box.showModal();
+ }else if(p.phase==='progress'){
+  if(p.percent===null)$('download-progress').removeAttribute('value');else $('download-progress').value=p.percent;
+  $('download-size').textContent=p.sizeText;$('download-speed').textContent=p.speedText;
+  $('update-status').textContent='Загрузка · '+p.speedText;
+ }else if(p.phase==='complete'||p.phase==='error'){if(box.open)box.close();}
+});
+$('download-hide').onclick=()=>{if($('update-download').open)$('update-download').close();};
 $('launcher-update').onclick=async()=>{
  const b=$('launcher-update');if(b.disabled)return;
  if(!api){message('Обновление лаунчера','Проверка доступна в приложении.');return;}

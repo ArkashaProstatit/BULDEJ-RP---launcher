@@ -8,10 +8,10 @@ function validate(p){
  if(!p||typeof p.nick!=='string'||!validNick(p.nick)||typeof p.dir!=='string'||!path.isAbsolute(p.dir)||p.dir.length>1024)throw Error('invalid settings');
  return {nick:p.nick,dir:p.dir};
 }
-function store(root){
+function store(root,{legacyRoot}={}){
  const file=path.join(root,'connection.json');let tail=Promise.resolve();
  const queue=fn=>{const p=tail.then(fn);tail=p.catch(()=>{});return p;};
- async function load(){try{return validate(JSON.parse(await readBounded(file,4096)));}catch{return {nick:'',dir:''};}}
+ async function load(){try{return validate(JSON.parse(await readBounded(file,4096)));}catch(e){if(e.code==='ENOENT'&&legacyRoot){try{const old=JSON.parse(await readBounded(path.join(legacyRoot,'settings.json'),4096));const v=validate(old);await save(v);return v;}catch{}}return {nick:'',dir:''};}}
  async function save(p){const v=validate(p);await fs.mkdir(root,{recursive:true});const temp=file+'.'+crypto.randomUUID()+'.tmp';
  try{await fs.writeFile(temp,JSON.stringify(v),{flag:'wx',mode:0o600});await fs.rename(temp,file);}finally{await fs.rm(temp,{force:true});}return v;}
  return {load:()=>queue(load),save:p=>queue(()=>save(p))};

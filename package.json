@@ -1,6 +1,6 @@
 {
   "name": "buldej-launcher-player-preview",
-  "version": "1.6.13-preview.1",
+  "version": "1.6.13-preview.2",
   "private": true,
   "main": "src/main.cjs",
   "scripts": {
